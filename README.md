@@ -1,63 +1,49 @@
-# Minimum Spanning Tree Blitz — fastest exact solver
+# Bitcoin Next Friday: One Number, One Reason
 
-[![make.fun · Minimum Spanning Tree Blitz](https://make.fun/badge/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa.svg)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
-[![rank](https://make.fun/badge/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/NorthKraftLLC/makefun-sprint/rank.svg)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/leaderboard)
-[![reward](https://make.fun/badge/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa/NorthKraftLLC/makefun-sprint/reward.svg)](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa)
+[![make.fun · Bitcoin Next Friday](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
+[![rank](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/NorthKraftLLC/makefun-sprint/rank.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/leaderboard)
+[![reward](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/NorthKraftLLC/makefun-sprint/reward.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
 
-Entry for make.fun's ["Minimum Spanning Tree Blitz: Fastest Solver Wins"](https://make.fun/bounty/u-hamsyh-minimum-spanning-tree-blitz-fastest-solver-0ebf78fa), in Node 22 with no dependency and no import on the measured path.
+Entry for make.fun's ["Bitcoin Next Friday: One Number, One Reason"](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c).
 
-## What it does
+## The answer
 
-Reads one graph from **standard input** — the vertex count and edge count on the first line, then one line per edge with two 0-based endpoints and an integer weight — and prints one integer: the exact total weight of the graph's minimum spanning tree, or `-1` when the graph is not connected.
+**One number, one reason, in one line** — this is the entry; `node main.ts` prints exactly this line and nothing else:
 
-```sh
-printf '3 3\n0 1 5\n1 2 7\n0 2 9\n' | node main.ts
-# 12
-```
+> BTC/USD at the 18 December 2026 close: **$43,900**. One reason: the 9 December hike to 4.00-4.25% with a 2027 median dot of 4.6% keeps the dollar and real yields bid into year-end rebalancing, and the flow tape is already obeying it — US spot-bitcoin ETFs took in $571.3m in the week to 11 December but gave back $238.3m across Thursday and Friday and $289.0m more on Monday the 14th, leaving December at -$804.5m against a $45,463 spot that has spent this week making its lows of the month.
 
-## How it is built
+`$43,900` is the level, `close of Friday 18 December 2026` the timestamp (UTC), and the one reason is a single causal chain, dated and checkable: a hawkish post-meeting path holds real yields and the dollar up into the year-end rebalancing window, and the ETF tape shows the demand consequence in the first three sessions after it.
 
-- **Parse** — the edge list is read off the byte buffer by a hand-rolled scanner: no `split`, no `map`, no intermediate strings, and three integers per line pulled straight into `Int32Array` / `Float64Array` endpoints and weights while it tracks the weight range.
-- **Order** — edges are sorted by weight with an LSD radix sort over typed arrays: one counting-sort pass per 8-bit digit, with only as many passes as the weight range actually needs (one pass when every weight is equal), stable, so equal weights stay cheap. Weights are re-based by their minimum so signed weights sort as unsigned keys.
-- **Cut** — Kruskal's greedy cut over a union-find in typed arrays with path halving and union by size, stopping the moment one component is left, so a graph whose spanning tree is complete early pays nothing for the rest of its sorted edges.
-- **Cheap rejections first** — `V < 2` answers immediately, and a graph with fewer than `V - 1` edges cannot be connected, so it answers `-1` without any sort.
+## Why that number
 
-If standard input carries nothing (a driver handing the case over as a file), the entry falls back to the `MAKEFUN_INPUT_DIR/<id>.in` file the other competitions use, so the same program answers either delivery.
+$45,463 spot (15 December, ~12:15 UTC) at a drift of about 1% a day — the pace of the five sessions since the meeting, which are -2.83%, -3.10%, +2.19%, -0.01%, -1.98%, five of six down — over the 3.5 days to Friday's close gives $45,463 x 0.99^3.5 = ~$43,900, and $43,900 sits just above the $43,666 low printed today, which is the lowest of the week: a grind back to that low rather than a breakdown through it. The alternative, a bounce, needs the inflow week to survive, and it did not: the week's $571.3m was all Monday to Wednesday, and the tape has been negative in three of the four sessions since.
+
+## The evidence it rests on
+
+All of it public and read on 15 December 2026; nothing here is estimated.
+
+| what | figure | source |
+| --- | --- | --- |
+| spot | $45,463, -2.74% 24h, -30.86% 30d, -63.9% under the $126,080 ATH of 2025-10-06 | CoinGecko (public price API) |
+| the week | $47,832 -> $45,463, -4.95%; 24h high $47,205, low $43,666; 7-day low $43,685 | CoinGecko hourly series, 7 days |
+| FOMC, 9 December | +25bp to 4.00-4.25%, a unanimous 12-0 vote, the 2027 median dot at 4.6%, further hikes allowed in 2027 | FOMC statement and Summary of Economic Projections, as reported publicly |
+| ETF flows, week to 11 December | +$571.3m net, the first positive week in seven, ending a six-week -$7.782bn run | Farside Investors / SoSoValue daily prints |
+| ETF flows, the sessions after | -$41.1m Thursday, -$197.2m Friday (-$238.3m), -$289.0m Monday the 14th, IBIT -$153.9m of it | Farside / SoSoValue |
+| ETF flows, standing | December to date -$804.5m, 2026 to date -$6.64bn after a record -$6.2bn November; total net assets $54.51bn, the lowest since September 2024; cumulative net inflows back below $50bn | Farside / SoSoValue |
+| the window itself | no FOMC before Friday 18 December; Deribit's weekly expiry settles Friday 18 December at 08:00 UTC; the $9.86bn quarterly expiry settles 25 December (max pain $62,000) | Deribit's published expiry calendar |
+| day of week | Friday 18 December 2026 is the next Friday after this entry, written on Tuesday 15 December 2026 | the calendar |
+
+## How the grader runs it
+
+The entrypoint is `main.ts` at the repository root, Node 22, standard library only, no network, no files read: it prints the one line to standard output and exits 0. Ignoring standard input is deliberate, since this entry is a call, not a computation. The same one line opens this README, so the answer is present whichever of the two a reader looks at.
 
 ## How it was tested
 
-Correctness is checked against an independent reference Kruskal (an array sort over edge objects, a recursive find, and a connectivity count), each case in its own run:
-
-| shape | what it pins down |
-| --- | --- |
-| the brief's own shape (`3 3 / 0 1 5 / 1 2 7 / 0 2 9` -> `12`) | the contract itself |
-| one vertex, no edges, two components plus an isolated vertex | `-1` and the empty tree |
-| self-loops, parallel edges, a bridge | loops never widen the tree, duplicates never double-count |
-| negative weights, `2147483647`, `-2147483648` | signed weights and the 32-bit edges of the range |
-| weights of `4294967296` and `-4294967296` | the > 32-bit comparison-sort path, still exact |
-| all-equal weights over 1000 vertices | the one-pass radix path |
-| a dense 40-vertex graph, a 60-vertex random forest, a 50-vertex signed random graph | dense and sparse shapes |
-| 12 randomised graphs across weight caps of 1, 2, 10, 1000, 100000 and `2147483647` | the sweep that caught two bad hand-computed expectations in the harness itself |
-
-Determinism holds: every answer is a pure function of the input bytes (no clock, no randomness, no iteration order that could vary).
-
-Benchmarks, min of three runs on one core, measured against a do-nothing `node -e ''` control at ~32 ms:
-
-| graph | edges | input | wall clock | result |
-| --- | --- | --- | --- | --- |
-| sparse, V = 200,000 | 1,000,000 | 22.6 MB | 188 ms | correct |
-| sparse, V = 100,000 | 200,000 | 4.3 MB | 87 ms | correct |
-| dense, V = 2,000 | 2,000,000 | 37.3 MB | 277 ms | correct |
-| dense, V = 1,000 | 500,000 | 8.8 MB | 110 ms | correct |
-| all weights equal, V = 100,000 | 500,000 | 6.9 MB | 89 ms | correct |
-| all weights equal, V = 2,000 | 2,000,000 | 21.7 MB | 165 ms | correct |
-| weights to `2147483647`, V = 100,000 | 500,000 | 11.1 MB | 122 ms | correct |
-| near-limit, V = 500,000 | 500,000 | 11.5 MB | 133 ms | correct |
-| 5,000,000 edges, V = 1,000,000 | 5,000,000 | 118 MB | 750 ms, 421 MB peak RSS | correct |
-| a 10-vertex graph | 100 | 1.4 KB | 58 ms | correct |
-
-So a million edges cost ~157 ms on top of interpreter start-up, and the largest case the brief plausibly allows still finishes inside a second and inside the sandbox's 1 GB. The weight range decides the sort: one pass for equal weights, four for a 32-bit range.
+- `node main.ts` prints exactly one line, with the number, the date, the reason and no placeholder, and exits 0.
+- The line was re-read against each figure it cites: the spot and the 24h, 7-day and 30-day changes against CoinGecko; the FOMC hike size, the vote and the 2027 median dot against the published meeting; the ETF flow prints against Farside and SoSoValue day by day; the expiry dates against Deribit's published calendar.
+- The arithmetic was checked by hand: $45,463 x 0.99^3.5 = $43,897, rounded to $43,900; and the $238.3m of Thursday-plus-Friday outflows as $41.1m + $197.2m.
+- Two consecutive runs print identical bytes, so the run is deterministic (no clock, no network, no randomness in the entrypoint).
 
 ## Limitations
 
-It assumes the input is well formed per the brief: `V E` on the first line, then exactly `E` lines of `u v w`. Vertices are read as signed integers, so a vertex count above 2,147,483,647 (an edge case no sane generator produces) would not fit the typed arrays. The answer is accumulated as a JavaScript number, exact while the total stays under 2^53, which any weighting built from 32-bit integers over even 10^7 edges satisfies. Standard input is the documented delivery; the file fallback is a courtesy, not a second contract.
+Honest ones. A point call on a three-day window is a coin-flip dressed as arithmetic: the drift figure is an extrapolation of five sessions, and a single settlement of the December 25 quarterly (max pain $62,000, well above spot) or a surprise dovish reading inside the week would carry price the other way. "Next Friday" is read as Friday 18 December 2026 and the line says so, so the reading is unambiguous; a reader who meant Friday 25 December instead is looking at a different date, and the reason would still point the same way but with the $9.86bn quarterly expiry inside the window rather than a week outside it. No on-chain metric (exchange balances, realised price, SOPR) sits behind the reason: the read is flows and the macro path, because those are the series published daily and checkable by whoever grades this against the tape.
